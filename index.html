@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="description" content="SS-Ai 基础问答。AI 生图、视频与提示词的实用创作指南，从灵感到作品，把创作变得有方法。">
+  <title>SS-Ai — 从灵感开始，把创作变得有方法。</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refinements.css">
+  <link rel="stylesheet" href="prompt-layout.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <a class="skip-link" href="#lessons">跳至教程</a>
+  <div class="loader" aria-hidden="true"><div class="loader-brand">SS—Ai<span>基础问答</span></div><div class="loader-bottom"><span>MADE FOR CURIOUS CREATORS</span><span class="loader-count">000</span><span>LET’S MAKE SOMETHING.</span></div><div class="loader-line"></div></div>
+  <header class="site-nav">
+    <a href="#top" class="brand" aria-label="SS-Ai 首页"><span>SS—Ai</span><small>基础问答</small></a>
+    <a class="nav-symbol" href="#top" aria-label="返回顶部"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 29 16 7l7 27L35 11M9 23l22-7"/></svg></a>
+    <div class="nav-actions"><button class="nav-cta roll-link" data-prompts><span>提示词总览</span><i>↗</i></button><button class="menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="fullMenu"><span></span><span></span></button></div>
+  </header>
+  <nav id="fullMenu" class="full-menu" aria-label="主导航" inert>
+    <div class="menu-eyebrow">FIND YOUR NEXT IDEA.</div>
+    <div class="menu-links"><a href="#top"><small>01</small>首页<i>↗</i></a><a href="#lessons"><small>02</small>创作地图<i>↗</i></a><button data-prompts><small>03</small>提示词总览<i>↗</i></button><a href="#guides"><small>04</small>进阶指南<i>↗</i></a><a href="#faq"><small>05</small>常见问题<i>↗</i></a></div>
+    <div class="menu-foot"><span>IMAGE MAKING / VIDEO STORYTELLING</span><span>SS—Ai © 2026</span></div>
+  </nav>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  <main id="top">
+    <section class="hero-shell" aria-labelledby="hero-title">
+      <div class="hero">
+        <svg class="hero-contours" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M-200 700C180 1050 110 370 480 330S730 1040 1070 830 1300 200 1700 400"/><path d="M-100 620C220 910 230 250 570 220S820 960 1150 740 1290 80 1700 280"/><path d="M-170 520C320 810 330 130 660 110S910 840 1220 630 1360-20 1740 170"/><path d="M-90 430C390 680 430 0 770-10S990 730 1320 520 1480-70 1760 50"/><path d="M-100 820C70 1160 0 530 370 450S650 1130 970 940 1250 360 1670 520"/></g></svg>
+        <div class="hero-topline"><span><i class="status-dot"></i> AI CREATIVE FIELD GUIDE</span><span>灵感不限速。创作有方法。</span></div>
+        <div class="hero-word" aria-hidden="true"><span>SS</span><span class="hero-word-gap"></span><span>Ai</span></div>
+        <div id="heroScene" class="hero-scene" aria-hidden="true"><div class="scene-fallback"><i></i><i></i><i></i></div></div>
+        <div class="hero-side"><span>CREATE</span><span>EXPERIMENT</span><span>REPEAT</span></div>
+        <button class="scene-interact" data-scene-toggle aria-label="切换三维灵感雕塑的展开状态"><span class="cross">+</span><span>点击，释放灵感</span></button>
+        <h1 id="hero-title"><span>从灵感开始，</span><span>把创作变得<em>有方法。</em></span></h1>
+        <div class="hero-index"><span>YOUR CREATIVE PLAYBOOK</span><div><strong>06</strong><span>篇实用教程<br>从第一张图，到完整视频</span></div><span class="hero-index-foot">IMAGE · VIDEO · PROMPTS</span></div>
+        <a class="hero-scroll" href="#intro" aria-label="向下探索"><span>向下探索<br><small>SCROLL TO CREATE</small></span><i>↓</i></a>
+        <div class="hero-edition">SS—Ai / 基础问答 / VOL. 01</div>
+      </div>
+    </section>
+    <div class="marquee marquee-lime" aria-hidden="true"><div class="marquee-track"><span>灵境 <i>✳</i> 灵感之境 <i>✳</i> </span><span>灵境 <i>✳</i> 灵感之境 <i>✳</i> </span></div></div>
+    <section id="intro" class="intro section-dark">
+      <div class="section-top"><span>01 / THE CREATIVE MINDSET</span><span>从问题出发</span></div>
+      <div class="intro-statement reveal-lines"><h2>不止于<span class="serif-word">想象。</span><br>让每个灵感，<br>都有迹可循<span class="lime">。</span></h2></div>
+      <div class="intro-bottom"><span class="asterisk">✳</span><p class="intro-description">一份为 AI 生图与视频创作准备的实用指南。沿着思维图找到问题，再用清晰步骤、提示词和案例，把想法一步步做出来。</p><span class="tiny-index">IMAGINE.<br>MAKE.<br>REFINE.</span></div>
+    </section>
+    <section class="journey" aria-labelledby="journey-title">
+      <div class="journey-sticky"><div class="journey-label"><h2 id="journey-title">从参考，到<span>你的表达。</span></h2><span>SCROLL TO EXPLORE　→</span></div><div class="journey-track">
+        <figure class="story-card story-small"><div class="story-image story-placeholder" role="img" aria-label="创作参考展示位"></div><figcaption><span>01 / REFERENCE</span>观察画面的视觉语言</figcaption></figure>
+        <div class="story-quote"><span>THE FIRST STEP</span><p>先找到问题，<br>再沿着连线<br><em>深入。</em></p><span>每一次创作，从一个好问题开始。　↗</span></div>
+        <figure class="story-card story-large"><div class="story-image story-placeholder" role="img" aria-label="创作参考展示位"></div><figcaption><span>02 / IMAGE MAKING</span>把视觉语言转成可用的描述</figcaption></figure>
+        <figure class="story-card story-medium"><div class="story-image story-placeholder" role="img" aria-label="创作参考展示位"></div><figcaption><span>03 / SOCIAL CAMPAIGN</span>为不同平台，找到不同表达</figcaption></figure>
+        <div class="story-quote final-quote"><span>YOUR NEXT CHAPTER</span><p>从第一张图，<br>走到完整<br><em>视频。</em></p><button class="line-link" data-lesson="video-script">把想法写成脚本 <span>↗</span></button></div>
+        <figure class="story-card story-last"><div class="story-image story-placeholder" role="img" aria-label="创作参考展示位"></div><figcaption><span>04 / REFINE & REPEAT</span>记录有效方法，让创作持续发生</figcaption></figure>
+      </div><div class="journey-meter"><span>01</span><div><i></i></div><span>06</span></div></div>
+    </section>
+    <section class="creative-split" aria-label="选择创作方向">
+      <a href="#lessons" class="split-panel split-image" data-category="image"><span class="split-index">01 — 03 / 生图创作</span><h2><span>IMAGE</span><em>MAKING</em></h2><img src="assets/media/02-sweater-model-mirror.png" alt="镜前穿搭创作参考" loading="lazy"><p>反推图片、平台广告、生活场景。<br>把喜欢的画面，变成自己的创作。</p><i class="round-arrow">↗</i></a>
+      <a href="#lessons" class="split-panel split-video" data-category="video"><span class="split-index">04 — 06 / 视频创作</span><h2><span>VIDEO</span><em>STORIES</em></h2><div class="video-orb" aria-hidden="true"><span>▶</span><i></i><i></i><i></i></div><p>创意钩子、可执行脚本、参考片拆解。<br>让故事，从第一秒开始发生。</p><i class="round-arrow">↗</i></a>
+    </section>
+    <section id="lessons" class="lessons-section section-black" aria-labelledby="lessons-title">
+      <div class="section-top"><span>02 / THE CREATIVE MAP</span><span>06 CHAPTERS. ENDLESS POSSIBILITIES.</span></div>
+      <div class="section-heading reveal-lines"><h2 id="lessons-title">找到问题。<br><span class="serif-word">开始创作。</span></h2><p>六个创作主题，一条清晰路径。<br>点击卡片，打开完整教程。</p></div>
+      <div class="lesson-tools"><div class="category-filters" role="group" aria-label="筛选教程"><button class="active" data-filter="all" aria-pressed="true">全部 <sup>06</sup></button><button data-filter="image" aria-pressed="false">生图创作 <sup>03</sup></button><button data-filter="video" aria-pressed="false">视频创作 <sup>03</sup></button></div><label class="lesson-search"><span>⌕</span><input type="search" id="lessonSearch" placeholder="搜索教程、场景、问题…" aria-label="搜索教程"></label></div>
+      <div class="lesson-grid" id="lessonGrid"></div><p class="empty-state" id="emptyState" hidden>没有找到对应教程，试试更短的关键词。</p>
+      <div class="lesson-after"><span class="mini-star">✳</span><p>先从第一张图开始，<br><em>慢慢走到完整视频。</em></p><button class="pill-button" data-lesson="image-reverse">从图片反推开始 <span>↗</span></button></div>
+    </section>
+    <section id="prompts" class="prompt-feature" aria-labelledby="prompt-title">
+      <div class="section-top"><span>03 / THE PROMPT STUDIO</span><span>写下问题，就有新的可能。</span></div>
+      <div class="prompt-showcase-stage">
+        <div class="prompt-showcase-copy">
+          <span class="prompt-showcase-eyebrow">THE WORDS BEHIND THE WORK.</span>
+          <h2 id="prompt-title">好的画面，<br>从好的<span>问题</span>开始。</h2>
+          <p>沿着真实参考图，找到适合当前创作目标的提示词。<br>六组专题 · 十四条提示词 · 原始效果参考</p>
+          <button class="pill-button dark-button" data-prompts>打开提示词总览 <span>↗</span></button>
+        </div>
+        <div class="prompt-showcase" aria-label="提示词效果参考">
+          <div class="prompt-showcase-heading"><span>PROMPT STUDIO</span><span>VISUAL REFERENCES / 01 — 03</span></div>
+          <div class="prompt-showcase-grid">
+            <figure class="prompt-showcase-card">
+              <div class="prompt-showcase-image"><img src="assets/media/05-facebook-sweater-ad.png" alt="红色圣诞毛衣的 Facebook 信息流广告参考" loading="lazy" decoding="async"></div>
+              <figcaption><span>01</span><strong>广告视觉</strong></figcaption>
+            </figure>
+            <figure class="prompt-showcase-card">
+              <div class="prompt-showcase-image"><img src="assets/media/02-sweater-model-mirror.png" alt="身穿红色圣诞毛衣的镜前自拍场景参考" loading="lazy" decoding="async"></div>
+              <figcaption><span>02</span><strong>人物场景</strong></figcaption>
+            </figure>
+            <figure class="prompt-showcase-card">
+              <div class="prompt-showcase-image"><img src="assets/media/upload-55c9cb80-d037-4681-be71-ee080f328b1c.png" alt="上衣、牛仔裤、鞋包与配饰的平铺搭配参考" loading="lazy" decoding="async"></div>
+              <figcaption><span>03</span><strong>平铺搭配</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div id="promptCategories" class="prompt-categories"></div>
+    </section>
+    <section id="guides" class="guides-section section-dark" aria-labelledby="guides-title"><div class="section-top"><span>04 / GO A LITTLE DEEPER</span><span>建立自己的创作方法</span></div><div class="guide-head"><h2 id="guides-title" class="reveal-lines">创作之前，<br><em>多问一步。</em></h2><p>从目标、人群、场景，到检查和测试。<br>让好灵感，成为可重复的方法。</p></div><div id="guideList" class="guide-list"></div></section>
+    <section id="faq" class="faq-section section-dark" aria-labelledby="faq-title"><div class="section-top"><span>05 / A LITTLE MORE CLARITY</span><span>ANSWERS TO GET YOU STARTED.</span></div><div class="faq-layout"><div><h2 id="faq-title">好问题。<br><em>好开始。</em></h2><p>创作过程中的小疑问，<br>可以从这里找到一个可实践的答案。</p><svg viewBox="0 0 200 110" class="faq-scribble" aria-hidden="true"><path d="M8 92C53 18 142 10 143 50S18 104 50 73 149 42 176 59M149 36l31 24-36 23"/></svg></div><div class="faq-list" id="faqList"></div></div></section>
+    <footer class="footer"><div class="footer-top"><a href="#top" class="brand"><span>SS—Ai</span><small>基础问答</small></a><p>从问题出发，<br>把创作变成可实践的步骤。</p><div class="footer-links"><a href="#lessons">创作地图 ↗</a><button data-prompts>提示词总览 ↗</button><a href="#faq">常见问题 ↗</a></div><a href="#top" class="back-top" aria-label="返回顶部">↑</a></div><div class="footer-display" aria-label="Keep creating"><span>KEEP</span><span>CREATING<span class="footer-period">.</span></span></div><div class="footer-bottom"><span>© 2026 SS-Ai · 基础问答</span><span>IMAGE MAKING / VIDEO STORYTELLING / PRACTICAL PROMPTS</span><span>MADE FOR CURIOUS CREATORS</span></div></footer>
+  </main>
+  <dialog id="readerDialog" aria-labelledby="readerTitle"><button class="reader-close" aria-label="关闭阅读面板">×</button><div id="readerContent"></div></dialog>
+  <div class="pointer" aria-hidden="true"><span>EXPLORE ↗</span></div>
+  <script src="vendor/three.min.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="content.js"></script><script src="reader.js"></script><script src="scene.js"></script><script src="app.js"></script>
+</body>
+</html>
