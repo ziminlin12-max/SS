@@ -1,0 +1,70 @@
+/* Load after styles.css. Font paths are relative to the SS site root. */
+@font-face {
+  font-family: 'SS Bodoni Moda';
+  src: url('assets/fonts/bodoni-moda-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Bodoni Moda';
+  src: url('assets/fonts/bodoni-moda-italic-variable.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+.footer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .08em;
+  font-family: 'SS Bodoni Moda', 'Bodoni MT', Didot, 'Times New Roman', serif;
+  font-size: clamp(90px, 20.7vw, 420px);
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: normal;
+  font-synthesis: none;
+  font-optical-sizing: none;
+  font-variation-settings: 'wght' 400, 'opsz' 96;
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1;
+  line-height: .84;
+  letter-spacing: .005em;
+}
+.footer-display > span:first-child {
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .005em;
+}
+.footer-display > span + span {
+  align-self: flex-end;
+  font-family: inherit;
+  font-size: .8em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: .005em;
+  white-space: nowrap;
+}
+.footer-display .footer-period {
+  font-family: inherit;
+  font-size: 1em;
+  font-style: inherit;
+  font-weight: inherit;
+}
+@media (max-width: 760px) {
+  .footer-display {
+    font-size: 20.5vw;
+    line-height: .9;
+    gap: .1em;
+  }
+  .footer-display > span:first-child {
+    font-size: 1em;
+  }
+  .footer-display > span + span {
+    font-size: .8em;
+  }
+}

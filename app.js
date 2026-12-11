@@ -87,10 +87,13 @@
       target.innerHTML=lines.map(line=>`<span class="line-mask"><span>${line}</span></span>`).join('');
       gsap.fromTo($$('.line-mask>span',target),{yPercent:105,rotation:3},{yPercent:0,rotation:0,stagger:.12,duration:1.15,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%',end:'bottom 60%',scrub:.8}});
     });
-    const journey=$('.journey'),track=$('.journey-track');
+    const journey=$('.journey'),track=$('.journey-track'),sticky=$('.journey-sticky');
     const distance=()=>Math.max(0,track.scrollWidth-innerWidth+innerWidth*.1);
-    gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:journey,start:'top top',end:'bottom bottom',scrub:1,invalidateOnRefresh:true,onUpdate:s=>$('.journey-meter i').style.transform=`scaleX(${s.progress})`}});
-    gsap.fromTo('.split-image img',{xPercent:25},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.creative-split',start:'top bottom',end:'bottom top',scrub:1}});
+    const journeyRun=()=>Math.max(innerHeight*(innerWidth<=760?1.4:2),distance());
+    const sizeJourney=()=>{journey.style.height=`${sticky.offsetHeight+journeyRun()}px`;};
+    sizeJourney();ScrollTrigger.addEventListener('refreshInit',sizeJourney);
+    gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:journey,start:'top top',end:()=>`+=${journeyRun()}`,scrub:1,invalidateOnRefresh:true,onUpdate:s=>$('.journey-meter i').style.transform=`scaleX(${s.progress})`}});
+    gsap.fromTo('.image-orb',{xPercent:25,rotation:-28},{xPercent:0,rotation:-18,ease:'none',scrollTrigger:{trigger:'.creative-split',start:'top bottom',end:'bottom top',scrub:1}});
     gsap.fromTo('.video-orb',{xPercent:45,rotation:-30},{xPercent:0,rotation:15,ease:'none',scrollTrigger:{trigger:'.creative-split',start:'top bottom',end:'bottom top',scrub:1}});
     $$('.lesson-card').forEach((el,i)=>gsap.from(el,{y:70+(i%3)*25,opacity:.25,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%',once:true}}));
     gsap.from('.footer-display',{y:80,ease:'none',scrollTrigger:{trigger:'.footer',start:'top bottom',end:'bottom bottom',scrub:.6}});
