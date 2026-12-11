@@ -5,6 +5,8 @@
 .hero-word>span:last-child{justify-self:start}
 .hero-word-gap{width:100%;height:1px}
 .hero-scene{inset:auto 12vw auto;top:47%;height:76svh;transform:translateY(-50%)}
+.hero-scene canvas{pointer-events:auto;cursor:default}
+.hero-scene:focus-visible canvas{outline:2px solid var(--lime);outline-offset:5px}
 .site-nav.nav-solid{background:var(--nav-bg,var(--cream));border-bottom:1px solid #93998933}
 .menu-open .site-nav{background:var(--cream);color:var(--ink)}
 .journey-sticky{--story-height:clamp(250px,calc(100svh - 345px),500px)}

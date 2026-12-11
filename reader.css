@@ -25,7 +25,7 @@
 .reader-prompt-feature{display:grid;grid-template-columns:1fr auto;gap:18px 25px;margin:12px 0 50px;padding:32px;background:#e7eadc;border:1px solid #d7ddc9;border-radius:5px}
 .reader-prompt-feature h2,.reader-section-heading h2,.reader-exercise h2,.reader-shared h2{font-size:26px;line-height:1.45;font-weight:500;letter-spacing:-.6px;margin:0}
 .reader-prompt-feature .reader-kicker{margin-bottom:7px}
-#readerDialog .reader-copy{display:inline-flex;justify-content:space-between;align-items:center;align-self:start;gap:30px;min-height:43px;padding:10px 16px;background:var(--reader-lime);border:1px solid var(--reader-ink);border-radius:2px;font-size:12px;font-weight:600;transition:background .2s,transform .2s}
+#readerDialog .reader-copy{display:inline-flex;justify-content:space-between;align-items:center;align-self:start;gap:30px;min-height:43px;padding:10px 16px;background:var(--reader-lime);border:0;border-radius:2px;font-size:12px;font-weight:600;transition:background .2s,transform .2s}
 #readerDialog .reader-copy:hover{background:#e0ff60;transform:translateY(-2px)}
 #readerDialog .reader-copy.is-copied{background:var(--reader-ink);color:var(--reader-lime)}
 .reader-prompt-text{margin:0;padding:23px 26px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/2 Arial,'Noto Sans SC','Microsoft YaHei',sans-serif;background:#f8f9f2;border:1px solid #d4dcc5;border-radius:3px;color:#48533a;tab-size:2}

@@ -71,6 +71,15 @@
     sculpture.add(mesh);parts.push(mesh);
   }
   const core=new T.Mesh(new T.IcosahedronGeometry(.49,3),dark);sculpture.add(core);
+  const raycaster=new T.Raycaster();
+  const pointerNdc=new T.Vector2();
+  const hitSculpture=event=>{
+    const bounds=renderer.domElement.getBoundingClientRect();
+    if(!bounds.width||!bounds.height)return false;
+    pointerNdc.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);
+    raycaster.setFromCamera(pointerNdc,camera);
+    return raycaster.intersectObjects([...parts,core],false).length>0;
+  };
   const orbit=new T.Group();scene.add(orbit);
   const ring=new T.Mesh(new T.TorusGeometry(2.85,.008,6,160),new T.MeshBasicMaterial({color:'#87916e',transparent:true,opacity:.5}));
   ring.rotation.set(1.2,.3,.3);orbit.add(ring);
@@ -107,12 +116,24 @@
     camera.updateProjectionMatrix();
   }
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize();
-  addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2},{passive:true});
-  document.querySelector('[data-scene-toggle]')?.addEventListener('click',e=>{
-    expanded=!expanded;const label=e.currentTarget.querySelector('span:last-child');
-    if(label)label.textContent=expanded?'再次点击，聚合灵感':'点击，释放灵感';
-    e.currentTarget.setAttribute('aria-pressed',String(expanded));
+  host.removeAttribute('aria-hidden');
+  host.setAttribute('role','button');
+  host.setAttribute('tabindex','0');
+  host.setAttribute('aria-label','灵感雕塑，点击展开或组合');
+  host.setAttribute('aria-pressed','false');
+  const toggleSculpture=()=>{
+    expanded=!expanded;
+    host.setAttribute('aria-pressed',String(expanded));
+    if(reduce){explosion=expanded?1:0;render(performance.now());}
+  };
+  host.addEventListener('click',event=>{if(hitSculpture(event))toggleSculpture();});
+  host.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'&&event.key!==' ')return;
+    event.preventDefault();toggleSculpture();
   });
+  renderer.domElement.addEventListener('pointermove',event=>{renderer.domElement.style.cursor=hitSculpture(event)?'pointer':'default';},{passive:true});
+  renderer.domElement.addEventListener('pointerleave',()=>{renderer.domElement.style.cursor='default';});
+  addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2},{passive:true});
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!raf)render(performance.now())},{rootMargin:'150px'});observer.observe(host);
   window.SSAIScene={setProgress(p){scroll=p;},setExpanded(v){expanded=v;}};
   const start=performance.now();
