@@ -41,5 +41,17 @@ python -m http.server 8767 --bind 127.0.0.1
 
 这是纯静态网站，无需构建或安装依赖。上传本文件夹内容至 GitHub Pages、静态托管或普通 Web 服务器即可发布。GitHub Pages 从 `main` 分支的仓库根目录发布；提交更新后会自动重新部署。
 
+## 教程图片与视频
+
+素材按同名教程归档，并在 `content.js` 的对应 `gallery` 中引用：
+
+| 教程 | 素材目录 | 内容 |
+| --- | --- | --- |
+| 生视频如何保持模特面部一致 | `assets/media/video-face-consistency/` | 人物设定参考、生成结果对照，共 2 张图片 |
+| 生图品牌 Logo 不让生成，怎么解决？ | `assets/media/image-brand-logo/` | 标识参考、空白卫衣、添加标识后的效果，共 3 张图片 |
+| 把想法写成可执行的视频脚本 | `assets/media/video-script/` | 圣诞毛衣、花卉衬衫两段约 15 秒视频及各自封面 |
+
+视频使用适合网页播放的 H.264/AAC MP4，保留 720×1280 画幅和音轨，并启用快速起播。原始素材保留在提供的下载文件夹中。
+
 内容来源：https://ziminlin12-max.github.io/huiyi/  
 设计参考：https://landonorris.com/

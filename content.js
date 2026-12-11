@@ -359,7 +359,20 @@ window.SSAI_CONTENT = {
       "prompt": "输入\n• {{DURATION}}：视频秒数（如 5 / 10 / 15 / 30）\n• {{VOICEOVER}}：是否口播（yes / no）\n• {{PRODUCT_IMAGE}}：产品图，产品结构／颜色／图案／细节为唯一事实来源\n• {{SELLING_POINTS}}：可选，卖点、价格、促销语\n规则（内部执行，不输出）\n1. 分镜节奏：开头 1–2 秒钩子吸睛，中段产品特写＋卖点展示，结尾转化引导（价格／促销／行动号召）。5 秒用 2–3 镜，30 秒用 6–8 镜，秒数越短镜头越少。\n2. 产品忠实：外观、颜色、图案、细节严格按产品图，不改、不美化、不臆造；关键细节清晰不遮挡，产品全程是主角。\n3. 画面真实：模特必须是美国白人或黑人；日常自然光、无电影打光、无磨皮、无穿模、物品符合物理规则。\n4. 字幕精简有力、卖点前置；口播必须是英文，口播＝no 时不写口播，靠字幕＋音效叙事。\n5. 竖屏 9:16，适配信息流，节奏快，前 1 秒抓眼球。\n输出（严格执行）\n只输出脚本，无中文说明、无分析。结构如下：\n【视频概况】时长 ｜ 画幅 ｜ 风格 ｜ 口播：有／无\n【分镜脚本】\n镜1（0–Xs）\n• 画面：主体、动作、场景、运镜\n• 字幕：\n• 口播：（英文；无口播则填\"无\"）\n• 音效：\n镜2（X–Xs）……按镜次递增\n【画面约束】一行英文关键词：产品细节严格照产品图、关键细节不遮挡、日常自然光、无电影光感、无磨皮、无穿模、遵循真实物理、竖屏 9:16",
       "supplement": "<details class=\"source-expand\"><summary>展开附件中的深入讲解与示例</summary><h3>问：为什么一句“帮我做一个高级广告”很难得到好视频？</h3>\n<p><strong>答：它没有说明谁做什么、镜头看到什么、怎样证明利益。</strong> 完整脚本先给编排用；实际生成时，通常要再拆成单镜头任务。</p>\n<p class=\"numbered\">1. <strong>目标与人群：</strong> 让谁看完后理解或采取什么行动？</p>\n<p class=\"numbered\">2. <strong>产品事实与单一卖点：</strong> 哪些有依据，哪些不能说？</p>\n<p class=\"numbered\">3. <strong>时长、版位、画幅：</strong> 例如 15 秒、竖屏 9:16。</p>\n<p class=\"numbered\">4. <strong>开头钩子：</strong> 第一镜具体看到什么，而不仅是“吸睛”。</p>\n<p class=\"numbered\">5. <strong>分镜与动作：</strong> 每镜起止时间、景别、一个主要动作、镜头运动。</p>\n<p class=\"numbered\">6. <strong>证据与叙事推进：</strong> 问题 → 操作 → 可见结果。</p>\n<p class=\"numbered\">7. <strong>声音、字幕与行动引导：</strong> 口播逐字稿，字幕短句，配乐与音效用途。</p>\n<p class=\"numbered\">8. <strong>一致性与交付约束：</strong> 产品、人物、场景连续性；禁用内容；分镜表格式。</p>\n<h3>可复制：让 AI 写脚本</h3>\n<pre>请为[产品]编写一条[15秒/9:16/具体版位]广告脚本。\n目标受众：[人群]；观看后希望：[理解的利益或行动]。\n核心利益只选：[利益]。\n已确认的产品事实：[清单]；可用证据：[真实可展示的内容]。\n创意类型：[痛点解决/结果先行/过程演示/对比选择/疑问验证/情境故事]。\n前三秒具体画面：[动作与未解问题]。\n按“钩子—操作证明—结果—行动引导”组织。\n输出表格：时间、景别与机位、可见动作、口播、字幕、音效、生成约束。\n每镜一个主要动作，文字简短，口播能在给定时间内自然说完。\n保持产品外形、数量、人物衣着和场景一致。\n不要虚构认证、销量、评价和功效；不使用无法展示的功能。\n额外给出两个只替换开头、主体演示不变的钩子版本。</pre>\n<h3>15 秒示例：线材收纳盒</h3>\n<div class=\"table-scroll\"><table><tbody><tr><th>时间</th><th>画面与动作</th><th>口播 / 字幕</th><th>这一镜的任务</th></tr><tr><td>0–3 秒</td><td>桌面近景，提起一根线，其他线被带起</td><td>字幕：找根线，又缠一起</td><td>识别痛点</td></tr><tr><td>3–7 秒</td><td>固定俯拍，将已理顺的线逐一放入盒中</td><td>口播：常用的线，集中放在这里</td><td>展示真实操作</td></tr><tr><td>7–11 秒</td><td>同一机位，打开盒子拿出需要的一根线</td><td>口播：要用哪根，就拿哪根</td><td>展示取用结果</td></tr><tr><td>11–15 秒</td><td>桌面与产品同框，画面停留</td><td>字幕：查看尺寸与收纳方式</td><td>给出下一步</td></tr></tbody></table></div>\n<p>演示前先验证实际线材、容量与取用方式。如果产品无法单独取出某根线，就调整镜头和表述。不要让生成画面替产品完成它做不到的事。</p>\n<h3>从脚本转成单镜头生成提示词</h3>\n<pre>镜头：[第2镜，约4秒，竖屏9:16]。\n参考：[已确认的产品图与上一镜末帧，如工具支持]。\n场景：[同一张木色书桌，固定俯拍，中近景]。\n起始状态：[盒子打开，理顺的线材放在旁边]。\n唯一主要动作：[一只手将一根线放入盒内]。\n结束状态：[线已入盒，手退出画面，产品保持打开]。\n光线：[左侧柔和窗光]；机位：[固定，不推拉]。\n保持：[产品结构、尺寸关系、颜色、手部和桌面连续]。\n声音与字幕后期制作；不得改变产品形状或生成额外线材。</pre>\n<p>多步骤动作可以分镜生成后剪辑。具体时长、参考帧与音频能力以所用模型为准；不要把整份脚本直接塞进每一个镜头的生成框。</p></details>",
       "id": "video-script",
-      "gallery": [],
+      "gallery": [
+        {
+          "type": "video",
+          "src": "media/video-script/christmas-sweater.mp4",
+          "poster": "media/video-script/christmas-sweater-poster.jpg",
+          "caption": "脚本成片示例 01：圣诞毛衣广告 · 15 秒 · 9:16"
+        },
+        {
+          "type": "video",
+          "src": "media/video-script/floral-blouse.mp4",
+          "poster": "media/video-script/floral-blouse-poster.jpg",
+          "caption": "脚本成片示例 02：花卉衬衫展示 · 15 秒 · 9:16"
+        }
+      ],
       "mapVisible": true
     },
     {
@@ -441,14 +454,16 @@ window.SSAI_CONTENT = {
       "supplement": "",
       "gallery": [
         {
-          "type": "placeholder",
-          "title": "人物参考图",
-          "caption": "放入你选定的模特身份参考图"
+          "type": "image",
+          "src": "media/video-face-consistency/model-reference.png",
+          "alt": "同一男性模特的面部特写与正面、侧面、背面参考图",
+          "caption": "人物设定参考：面部特写与正面、侧面、背面"
         },
         {
-          "type": "placeholder",
-          "title": "镜头一致性对比",
-          "caption": "放入同一人物的两段生成结果对照"
+          "type": "image",
+          "src": "media/video-face-consistency/model-results.png",
+          "alt": "多张女性模特穿着不同圣诞毛衣的生成结果对照截图",
+          "caption": "生成结果对照：比较不同服装画面中的脸型、五官与发型"
         }
       ]
     },
@@ -488,14 +503,22 @@ window.SSAI_CONTENT = {
       "supplement": "",
       "gallery": [
         {
-          "type": "placeholder",
-          "title": "无字产品底图",
-          "caption": "放入未生成文字与 Logo 的产品图"
+          "type": "image",
+          "src": "media/image-brand-logo/jordan-logo-reference.jpg",
+          "alt": "白色背景上的黑色 Jordan 人物剪影标识参考",
+          "caption": "标识参考：用于对照比例与轮廓的 Logo 素材"
         },
         {
-          "type": "placeholder",
-          "title": "后期合成结果",
-          "caption": "放入叠加官方 Logo 后的对比图"
+          "type": "image",
+          "src": "media/image-brand-logo/hoodie-blank.png",
+          "alt": "胸前不含文字和 Logo 的白色连帽卫衣产品底图",
+          "caption": "产品底图：不生成文字和 Logo，保留干净的胸前区域"
+        },
+        {
+          "type": "image",
+          "src": "media/image-brand-logo/hoodie-with-logo.png",
+          "alt": "胸前加入黑色 Jordan 人物剪影标识的白色连帽卫衣",
+          "caption": "添加标识后的效果：对照检查 Logo 的位置、比例和边缘"
         }
       ]
     }
