@@ -1,9 +1,9 @@
 # SS · 灵境 — 灵感之境
 
-在线访问：[https://ziminlin12-max.github.io/SS/](https://ziminlin12-max.github.io/SS/)  
+在线访问：[https://ss-spirit-realm.pages.dev/](https://ss-spirit-realm.pages.dev/)  
 项目仓库：[ziminlin12-max/SS](https://github.com/ziminlin12-max/SS)
 
-网站由 GitHub Pages 托管，发布者的电脑关机后仍可访问。访问在线网址需要联网；下载本仓库后也可在本地浏览。
+网站由 Cloudflare Pages 免费托管，直接上传静态文件，不关联 GitHub。GitHub 仓库为私有备份。发布者的电脑关机后仍可访问；访问在线网址需要联网，本地文件也可离线浏览。
 
 基于 Lando Norris 首页的视觉与动效语言，整理 SS-Ai 原站的 AI 生图、视频与提示词内容。
 
@@ -41,7 +41,7 @@ python -m http.server 8767 --bind 127.0.0.1
 - `assets/`：本地字体与 19 张原站配图。
 - `vendor/`：本地 GSAP、ScrollTrigger、Lenis 与 Three.js。
 
-这是纯静态网站，无需构建或安装依赖。上传本文件夹内容至 GitHub Pages、静态托管或普通 Web 服务器即可发布。GitHub Pages 从 `main` 分支的仓库根目录发布；提交更新后会自动重新部署。
+这是纯静态网站，无需构建或安装依赖。正式站使用 Cloudflare Pages 的 `ss-spirit-realm` 项目，选择 Create deployment → Production，上传整理后的 `SS-free-hosting.zip`。上传包只包含 HTML、CSS、JS、assets 与 vendor，排除 `.git`、README 和内部来源说明；提交 GitHub 私有仓库不会自动部署正式站。
 
 ## 教程图片与视频
 
