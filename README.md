@@ -26,7 +26,7 @@ python -m http.server 8767 --bind 127.0.0.1
 
 ## 动效
 
-荧光开场、三维互动首屏、鼠标视差、滚动推进、循环文字带、固定横向案例画廊、双栏视差、错落卡片入场、悬停揭示、图片拼贴、全屏导航与阅读面板。
+荧光开场、三维互动首屏、鼠标视差、滚动推进、循环文字带、可拖动横向灵感画廊（惯性倾斜、悬停抬升、圆形展开详情）、双栏视差、错落卡片入场、悬停揭示、图片拼贴、全屏导航与阅读面板。
 
 首屏三维雕塑是为 SS-Ai 创建的视觉元素。参考站使用专属赛车手模型、WebGL 场景和 Rive 动画；当前页面依照其动效语言重新实现，未声称逐像素或逐帧一致。
 
@@ -35,6 +35,8 @@ python -m http.server 8767 --bind 127.0.0.1
 - `content.js`：完整内容数据，沿用原站结构。
 - `styles.css` / `app.js`：首页排版和滚动动效。
 - `scene.js`：三维首屏。
+- `gallery.css` / `gallery.js`：八张插画的拖动浏览与圆形展开详情。
+- `lesson-boundaries.css`：教程卡片的完整图文容器边界。
 - `reader.css` / `reader-refinements.css` / `reader.js`：教程、提示词与指南阅读面板，以及共享浮动背景。
 - `assets/`：本地字体与 19 张原站配图。
 - `vendor/`：本地 GSAP、ScrollTrigger、Lenis 与 Three.js。

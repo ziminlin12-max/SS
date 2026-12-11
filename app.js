@@ -21,7 +21,7 @@
   $('#faqList').innerHTML=data.site.faq.map(f=>`<details data-category="${esc(f.category||'')}"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('');
   // Local smooth scroll and scroll-linked motion use the reference site's easing family.
   if(window.Lenis&&!reduced){
-    lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node.closest?.('#readerDialog')});
+    lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node.closest?.('#readerDialog,.gallery-dialog,.gallery-viewport')});
     window.SSAILenis=lenis;
     if(window.gsap){lenis.on('scroll',()=>window.ScrollTrigger?.update());gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
     else{const frame=t=>{lenis.raf(t);requestAnimationFrame(frame)};requestAnimationFrame(frame);}
@@ -87,12 +87,6 @@
       target.innerHTML=lines.map(line=>`<span class="line-mask"><span>${line}</span></span>`).join('');
       gsap.fromTo($$('.line-mask>span',target),{yPercent:105,rotation:3},{yPercent:0,rotation:0,stagger:.12,duration:1.15,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%',end:'bottom 60%',scrub:.8}});
     });
-    const journey=$('.journey'),track=$('.journey-track'),sticky=$('.journey-sticky');
-    const distance=()=>Math.max(0,track.scrollWidth-innerWidth+innerWidth*.1);
-    const journeyRun=()=>Math.max(innerHeight*(innerWidth<=760?1.4:2),distance());
-    const sizeJourney=()=>{journey.style.height=`${sticky.offsetHeight+journeyRun()}px`;};
-    sizeJourney();ScrollTrigger.addEventListener('refreshInit',sizeJourney);
-    gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:journey,start:'top top',end:()=>`+=${journeyRun()}`,scrub:1,invalidateOnRefresh:true,onUpdate:s=>$('.journey-meter i').style.transform=`scaleX(${s.progress})`}});
     gsap.fromTo('.image-orb',{xPercent:25,rotation:-28},{xPercent:0,rotation:-18,ease:'none',scrollTrigger:{trigger:'.creative-split',start:'top bottom',end:'bottom top',scrub:1}});
     gsap.fromTo('.video-orb',{xPercent:45,rotation:-30},{xPercent:0,rotation:15,ease:'none',scrollTrigger:{trigger:'.creative-split',start:'top bottom',end:'bottom top',scrub:1}});
     $$('.lesson-card').forEach((el,i)=>gsap.from(el,{y:70+(i%3)*25,opacity:.25,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%',once:true}}));

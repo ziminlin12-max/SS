@@ -1,0 +1,10 @@
+/* A single, closed container holds each lesson's artwork and text. */
+.lesson-card{border:1px solid #b6c69a35;border-radius:15px;padding:11px 11px 24px;background:#1a1e16;overflow:hidden;box-shadow:0 7px 25px #0000000a;transition:border-color .35s,background .35s,box-shadow .35s}
+.lesson-card:hover,.lesson-card:focus-visible{border-color:#d2ff0070;background:#20261b;box-shadow:0 14px 38px #00000020}
+.lesson-card .lesson-visual{border-radius:8px}
+.lesson-card .lesson-frame{border-color:#c8d3b31a}
+.lesson-card .lesson-meta{padding:21px 12px 12px;gap:6px 11px}
+.lesson-card h3{padding:0 12px;font-size:clamp(18px,1.45vw,27px);line-height:1.55}
+.lesson-card>p{padding:0 12px;margin-top:12px;max-width:none;color:#b4bea7;font-size:12px;line-height:1.95}
+@media(max-width:1000px){.lesson-card .lesson-meta{padding-left:8px;padding-right:8px;font-size:9px}.lesson-card h3,.lesson-card>p{padding-left:8px;padding-right:8px}}
+@media(max-width:760px){.lesson-card{padding:7px 7px 19px;border-radius:12px}.lesson-card .lesson-meta{padding:15px 7px 10px;gap:5px 8px;font-size:7px}.lesson-card h3{font-size:14px;line-height:1.65;padding:0 7px}.lesson-card>p{padding:0 7px;font-size:10px;line-height:1.85;margin-top:10px}.lesson-card .lesson-visual{border-radius:6px}}
