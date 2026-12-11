@@ -21,7 +21,7 @@
   $('#faqList').innerHTML=data.site.faq.map(f=>`<details data-category="${esc(f.category||'')}"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('');
   // Local smooth scroll and scroll-linked motion use the reference site's easing family.
   if(window.Lenis&&!reduced){
-    lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node.closest?.('#readerDialog,.gallery-dialog,.gallery-viewport')});
+    lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node.closest?.('#readerDialog,.gallery-dialog')});
     window.SSAILenis=lenis;
     if(window.gsap){lenis.on('scroll',()=>window.ScrollTrigger?.update());gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
     else{const frame=t=>{lenis.raf(t);requestAnimationFrame(frame)};requestAnimationFrame(frame);}

@@ -22,89 +22,87 @@
     ['先规划画面中的产品位置与品牌留白。', '把图像生成和准确的文字、标识处理分开。', '检查比例、位置与边缘，让品牌信息自然融入画面。']
   ];
   const surfaces = ['#e9dfbc','#f7e68b','#aed7cf','#ddd7c8','#f0c2cf','#ded8bd','#d8dfc7','#cbd8be'];
-  const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+  const track = section.querySelector('.journey-track');
+  const sticky = section.querySelector('.journey-sticky');
+  const wheelLinked = !reduced;
+  let maxDistance = 0, sectionStart = 0, lastPosition = -1, lastProgress = -1;
+  const maxScroll = () => wheelLinked ? maxDistance : Math.max(0, viewport.scrollWidth - viewport.clientWidth);
   const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : viewport.clientWidth * .8;
-  function updateControls() {
+  const position = () => wheelLinked ? clamp(scrollY - sectionStart, 0, maxDistance) : viewport.scrollLeft;
+  function updateControls(value = position()) {
     const max = maxScroll();
-    range.value = max ? Math.round(viewport.scrollLeft / max * 1000) : 0;
-    counter.textContent = String(max ? clamp(Math.round(viewport.scrollLeft / max * (cards.length - 1)) + 1, 1, cards.length) : 1).padStart(2, '0');
-    previous.disabled = viewport.scrollLeft <= 2;
-    next.disabled = viewport.scrollLeft >= max - 2;
+    const progress = max ? Math.round(value / max * 1000) : 0;
+    if (progress !== lastProgress) {
+      range.value = progress;
+      counter.textContent = String(max ? clamp(Math.round(value / max * (cards.length - 1)) + 1, 1, cards.length) : 1).padStart(2, '0');
+      previous.disabled = value <= 2;
+      next.disabled = value >= max - 2;
+      lastProgress = progress;
+    }
   }
-  let motionFrame = 0, lastPosition = 0, tilt = 0;
-  function paintMotion() {
-    const position = viewport.scrollLeft;
-    const delta = position - lastPosition;
-    lastPosition = position;
-    const target = clamp(-delta * .34, -6, 6);
-    tilt += (target - tilt) * .17;
-    cards.forEach((card, index) => card.style.setProperty('--gallery-tilt', `${tilt * (index % 2 ? .82 : 1)}deg`));
-    updateControls();
-    if (Math.abs(delta) > .05 || Math.abs(tilt) > .015) motionFrame = requestAnimationFrame(paintMotion);
-    else { motionFrame = 0; cards.forEach(card => card.style.removeProperty('--gallery-tilt')); }
+  function renderGallery() {
+    const value = position();
+    if (wheelLinked && Math.abs(value - lastPosition) > .01) {
+      track.style.transform = 'translate3d(' + (-value).toFixed(2) + 'px,0,0)';
+      lastPosition = value;
+    }
+    updateControls(value);
   }
-  viewport.addEventListener('scroll', () => {
-    if (reduced) updateControls();
-    else if (!motionFrame) motionFrame = requestAnimationFrame(paintMotion);
-  }, {passive:true});
-  function move(direction) {
-    cancelInertia();
-    viewport.scrollBy({left:step() * direction, behavior:reduced ? 'instant' : 'smooth'});
+  function goTo(value) {
+    const target = clamp(value, 0, maxScroll());
+    if (wheelLinked) {
+      const top = sectionStart + target;
+      if (window.SSAILenis) window.SSAILenis.scrollTo(top, {duration:.65});
+      else window.scrollTo({top,behavior:'smooth'});
+    } else viewport.scrollTo({left:target,behavior:'instant'});
   }
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  range.addEventListener('input', () => { cancelInertia(); viewport.scrollLeft = maxScroll() * Number(range.value) / 1000; });
+  previous.addEventListener('click', () => goTo(position() - step()));
+  next.addEventListener('click', () => goTo(position() + step()));
+  range.addEventListener('input', () => goTo(maxScroll() * Number(range.value) / 1000));
   viewport.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
-    if (event.key === 'Home' || event.key === 'End') viewport.scrollTo({left:event.key === 'Home' ? 0 : maxScroll(),behavior:reduced ? 'instant' : 'smooth'});
-    else move(event.key === 'ArrowLeft' ? -1 : 1);
+    goTo(event.key === 'Home' ? 0 : event.key === 'End' ? maxScroll() : position() + step() * (event.key === 'ArrowLeft' ? -1 : 1));
   });
-  let drag = null, suppressClick = false, inertiaFrame = 0;
-  function cancelInertia() { cancelAnimationFrame(inertiaFrame); inertiaFrame = 0; }
-  viewport.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'touch' || event.button !== 0) return;
-    cancelInertia();
-    drag = {id:event.pointerId, startX:event.clientX, startScroll:viewport.scrollLeft, lastX:event.clientX, time:event.timeStamp, velocity:0, moved:false};
-  });
-  viewport.addEventListener('pointermove', event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    if (!(event.buttons & 1)) { endDrag(event); return; }
-    if (!drag.moved && Math.abs(event.clientX - drag.startX) > 6) {
-      drag.moved = true; viewport.setPointerCapture(event.pointerId); viewport.classList.add('is-dragging');
+  let resizeFrame = 0;
+  function sizeGallery() {
+    resizeFrame = 0;
+    if (wheelLinked) {
+      // Measure only on resize, never during scrolling. Keep all text inside the screen.
+      const style = getComputedStyle(viewport);
+      const space = viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 4;
+      const cardWidth = clamp((space - 108) * .8, 220, 340);
+      section.style.setProperty('--gallery-card-width', cardWidth.toFixed(2) + 'px');
+      const captions = Math.max(...cards.map(card => card.querySelector('.gallery-caption').offsetHeight));
+      section.style.setProperty('--gallery-image-height', Math.max(120, Math.min(cardWidth * 1.25, space - captions)).toFixed(2) + 'px');
+      maxDistance = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      sectionStart = section.getBoundingClientRect().top + scrollY;
+      const height = (sticky.offsetHeight + maxDistance) + 'px';
+      const heightChanged = section.style.height !== height;
+      section.style.height = height;
+      if (heightChanged) window.ScrollTrigger?.refresh();
+      lastPosition = -1;
     }
-    if (!drag.moved) return;
-    event.preventDefault();
-    const elapsed = Math.max(8, event.timeStamp - drag.time);
-    drag.velocity = (drag.lastX - event.clientX) / elapsed * 16;
-    viewport.scrollLeft = drag.startScroll - (event.clientX - drag.startX);
-    drag.lastX = event.clientX; drag.time = event.timeStamp;
-  });
-  function endDrag(event) {
-    if (!drag || drag.id !== event.pointerId) return;
-    const state = drag; drag = null; viewport.classList.remove('is-dragging');
-    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
-    if (!state.moved) return;
-    suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
-    let velocity = event.type !== 'pointercancel' && event.timeStamp - state.time < 90 ? clamp(state.velocity, -55, 55) : 0;
-    if (reduced) return;
-    let previousTime = performance.now();
-    function coast(now) {
-      const elapsed = Math.min(32, now - previousTime) / 16; previousTime = now;
-      const before = viewport.scrollLeft;
-      viewport.scrollLeft += velocity * elapsed;
-      velocity *= Math.pow(.92, elapsed);
-      if (Math.abs(velocity) > .15 && Math.abs(viewport.scrollLeft - before) > .05) inertiaFrame = requestAnimationFrame(coast);
-      else inertiaFrame = 0;
-    }
-    inertiaFrame = requestAnimationFrame(coast);
+    lastProgress = -1;
+    renderGallery();
   }
-  viewport.addEventListener('pointerup', endDrag);
-  viewport.addEventListener('pointercancel', endDrag);
-  addEventListener('pointerup', endDrag);
-  addEventListener('pointercancel', endDrag);
+  const scheduleSize = () => { if (!resizeFrame) resizeFrame = requestAnimationFrame(sizeGallery); };
+  if (wheelLinked) {
+    section.classList.add('gallery-wheel');
+    viewport.setAttribute('aria-label', '灵感画廊，向下滚动横向浏览，浏览完继续下一板块');
+    range.tabIndex = -1;
+    range.setAttribute('aria-hidden','true');
+    previous.tabIndex = next.tabIndex = -1;
+    // One composited translation follows the page's existing scroll. No nested wheel interception or second inertia loop.
+    addEventListener('scroll', renderGallery, {passive:true});
+    window.SSAILenis?.on('scroll', renderGallery);
+  } else viewport.addEventListener('scroll', renderGallery, {passive:true});
   viewport.addEventListener('dragstart', event => event.preventDefault());
-  viewport.addEventListener('wheel', cancelInertia, {passive:true});
+  addEventListener('resize', scheduleSize, {passive:true});
+  addEventListener('load', scheduleSize, {once:true});
+  document.fonts.ready.then(scheduleSize);
+  window.ScrollTrigger?.addEventListener('refresh', scheduleSize);
+  sizeGallery();
   const dialog = document.createElement('dialog');
   dialog.className = 'gallery-dialog';
   dialog.setAttribute('aria-labelledby', 'galleryDetailTitle');
@@ -133,8 +131,7 @@
   cards.forEach((card, index) => {
     const button = card.querySelector('.gallery-card-button');
     button.addEventListener('click', event => {
-      if (suppressClick || dialog.open) return;
-      cancelInertia();
+      if (dialog.open) return;
       previousFocus = button;
       const image = card.querySelector('img');
       const title = card.querySelector('h3').textContent;
@@ -149,6 +146,5 @@
       animate(dialog, {clipPath:`circle(150vmax at ${origin})`,duration:.85,ease:'power3.inOut',onComplete:()=>dialog.querySelector('.gallery-detail-close').focus({preventScroll:true})});
     });
   });
-  new ResizeObserver(updateControls).observe(viewport);
-  updateControls();
+  new ResizeObserver(scheduleSize).observe(viewport);
 })();

@@ -12,7 +12,7 @@
 .gallery-viewport{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab;overscroll-behavior-x:contain;padding:22px 0 25px;outline-offset:-5px}
 .gallery-viewport::-webkit-scrollbar{display:none}
 .gallery-viewport.is-dragging,.gallery-viewport.is-dragging *{cursor:grabbing!important;user-select:none}
-.gallery-section .journey-track{position:relative;inset:auto;display:flex;gap:clamp(20px,2.4vw,42px);height:auto;width:max-content;padding:0 5vw;align-items:start;transform:none!important;will-change:auto}
+.gallery-section .journey-track{position:relative;inset:auto;display:flex;gap:clamp(20px,2.4vw,42px);height:auto;width:max-content;padding:0 5vw;align-items:start;transform:none;will-change:auto}
 .gallery-section .story-card{width:clamp(210px,22vw,340px);height:auto;margin:0;flex:0 0 auto;align-self:start;transform:rotate(var(--gallery-tilt,0deg));transform-origin:50% 70%;will-change:transform}
 .gallery-card-button{display:block;padding:0;width:100%;text-align:left;color:inherit;position:relative;border-radius:8px;outline-offset:7px}
 .gallery-section .story-card .story-image{height:auto;aspect-ratio:4/5;border:1px solid #e6ecd51c;border-radius:6px;isolation:isolate;transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s}
@@ -81,3 +81,43 @@ body.gallery-open .pointer{visibility:hidden}
  .gallery-detail-copy>p{font-size:13px;margin:20px 0 23px}.gallery-detail-notes li{font-size:11px;padding:12px 0}
 }
 @media(prefers-reduced-motion:reduce){.gallery-section .story-card{transform:none!important;will-change:auto}.gallery-dialog{clip-path:none}.gallery-card-button:hover .story-image{transform:none}.gallery-section .journey-track{padding-bottom:0}}
+/* The page scroll drives one horizontal layer, then releases naturally. */
+.journey.gallery-section.gallery-wheel{padding:0;overflow:visible}
+.gallery-wheel .journey-sticky{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--nav-height) + 18px) 0 24px}
+.gallery-wheel .journey-label{flex-shrink:0;padding-bottom:20px;gap:30px}
+.gallery-wheel .gallery-eyebrow{margin-bottom:12px}
+.gallery-wheel .journey-label h2{font-size:clamp(36px,4.2vw,68px);line-height:1.14}
+.gallery-wheel .journey-label h2 br{display:none}
+.gallery-wheel .gallery-intro p{margin-bottom:14px}
+.gallery-wheel .gallery-viewport{flex:1;min-height:0;overflow:hidden;touch-action:pan-y;cursor:auto;padding:17px 0 17px}
+.gallery-wheel .journey-track{height:100%;will-change:transform}
+.gallery-section.gallery-wheel .journey-track{transform:translate3d(0,0,0)}
+.gallery-section.gallery-wheel .story-card{width:var(--gallery-card-width,240px);min-width:0;max-width:none;transform:none;will-change:auto}
+.gallery-section.gallery-wheel .story-image{height:var(--gallery-image-height,300px);aspect-ratio:auto}
+.gallery-wheel .gallery-card-button{cursor:pointer}
+.gallery-wheel .journey-meter{flex-shrink:0;padding-top:8px;grid-template-columns:auto 1fr}
+.gallery-wheel .journey-meter>.gallery-controls{display:none}
+.gallery-wheel .gallery-range{pointer-events:none}
+.gallery-wheel .gallery-caption{padding-top:15px}
+.gallery-wheel .gallery-caption-kicker{margin-bottom:8px}
+.gallery-wheel .gallery-caption h3{font-size:clamp(16px,1.45vw,23px)}
+.gallery-wheel .gallery-caption p{font-size:11px;line-height:1.8}
+@media(max-width:760px){
+ .gallery-wheel .journey-sticky{padding-top:calc(var(--nav-height) + 15px);padding-bottom:18px}
+ .gallery-wheel .journey-label{gap:16px;padding-bottom:14px}
+ .gallery-wheel .gallery-eyebrow{margin-bottom:10px}
+ .gallery-wheel .journey-label h2{font-size:34px;line-height:1.2}
+ .gallery-wheel .journey-label h2 br{display:block}
+ .gallery-wheel .gallery-intro p{margin-bottom:8px;font-size:11px}
+ .gallery-wheel .gallery-viewport{padding-top:14px;padding-bottom:14px}
+ .gallery-wheel .gallery-caption h3{font-size:18px}
+}
+@media(max-height:650px){
+ .gallery-wheel .journey-sticky{padding-top:calc(var(--nav-height) + 8px);padding-bottom:12px}
+ .gallery-wheel .gallery-eyebrow,.gallery-wheel .gallery-intro p{display:none}
+ .gallery-wheel .journey-label{padding-bottom:10px;grid-template-columns:1fr auto;align-items:center}
+ .gallery-wheel .journey-label h2{font-size:29px;line-height:1.2}
+ .gallery-wheel .journey-label h2 br{display:none}
+ .gallery-wheel .gallery-caption{padding-top:10px}
+ .gallery-wheel .gallery-caption p{display:none}
+}
