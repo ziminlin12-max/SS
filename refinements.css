@@ -24,6 +24,10 @@
 .social-art strong,.social-art small{color:var(--ink)}
 .video-art.lifestyle-art{background:#363d28}
 .lifestyle-art strong{color:var(--cream)}
+.video-art.face-art{background:#d8dccb}
+.face-art strong{color:var(--ink);font-size:clamp(105px,13vw,235px);letter-spacing:-.08em}
+.video-art.logo-art{background:#d2ff00}
+.logo-art strong{color:var(--ink);font-family:var(--font);font-weight:650;font-size:clamp(96px,12vw,215px);letter-spacing:-.08em}
 .reference-art strong,.lifestyle-art strong{font-family:var(--font);font-weight:450;font-size:clamp(130px,15vw,280px)}
 .social-art strong{font-size:clamp(100px,14vw,265px)}
 @media(max-width:1100px){

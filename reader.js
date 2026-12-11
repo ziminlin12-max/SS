@@ -48,10 +48,13 @@
   function mediaFigures(items, className = '') {
     const figures = list(items).map((item, index) => {
       const src = safeMediaPath(item.src);
-      if (!src) return '';
+      const placeholder = !src && item.type === 'placeholder';
+      if (!src && !placeholder) return '';
       const caption = item.caption || item.title || item.alt || `参考 ${index + 1}`;
-      const video = item.type === 'video' || /\.(?:mp4|webm|mov)(?:\?|$)/i.test(src);
-      const media = video
+      const video = !placeholder && (item.type === 'video' || /\.(?:mp4|webm|mov)(?:\?|$)/i.test(src));
+      const media = placeholder
+        ? `<div class="reader-figure-placeholder"><span>VISUAL REFERENCE / ${String(index + 1).padStart(2, '0')}</span><strong>${esc(item.title || caption)}</strong></div>`
+        : video
         ? `<video controls playsinline preload="metadata" ${safeMediaPath(item.poster) ? `poster="${esc(safeMediaPath(item.poster))}"` : ''} aria-label="${esc(caption)}"><source src="${esc(src)}">你的浏览器暂不支持此视频。</video>`
         : `<img src="${esc(src)}" alt="${esc(item.alt || caption)}" loading="lazy" decoding="async">`;
       return `<figure class="reader-figure">${media}<figcaption><span>${String(index + 1).padStart(2, '0')}</span>${esc(caption)}</figcaption></figure>`;

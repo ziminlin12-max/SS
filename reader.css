@@ -38,6 +38,9 @@
 .reader-section-heading .reader-kicker{margin-bottom:9px}
 .reader-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 .reader-figure{margin:0;min-width:0;background:#e5e8da;border-radius:4px;overflow:hidden}
+.reader-figure-placeholder{height:430px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:linear-gradient(145deg,#e7e9df,#dce0d1);color:#59634e}
+.reader-figure-placeholder>span{font-size:9px;letter-spacing:1px;color:#7a856b}
+.reader-figure-placeholder>strong{font-size:20px;line-height:1.5;font-weight:500}
 .reader-figure img,.reader-figure video{display:block;width:100%;height:430px;object-fit:contain;background:#e7e9df}
 .reader-figure figcaption{display:flex;gap:12px;padding:13px 15px;border-top:1px solid #cfd6c0;color:#6b775c;font-size:11px;line-height:1.7}
 .reader-figure figcaption span{font-size:9px;opacity:.6;letter-spacing:1px}

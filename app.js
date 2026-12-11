@@ -8,15 +8,17 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let filter='all',lenis,lastMenuFocus;
   if(!data)return;
-  const kinds=['REFERENCE STUDY','SOCIAL CAMPAIGN','LIFESTYLE IMAGE','THE CREATIVE HOOK','STORY & SCRIPT','VIDEO BREAKDOWN'];
-  const artLabels=['REFERENCE TO WORDS.','MADE FOR THE FEED.','EVERYDAY MOMENTS.','THE FIRST 3 SECONDS.','WRITE IT. MAKE IT.','LEARN. REMIX. REPEAT.'];
-  const artSymbols=['◎','Ad','◌','03','Aa','↗'];
-  const artClasses=['reference-art','social-art','lifestyle-art','','script-art','analysis-art'];
+  const kinds=['REFERENCE STUDY','SOCIAL CAMPAIGN','LIFESTYLE IMAGE','THE CREATIVE HOOK','STORY & SCRIPT','VIDEO BREAKDOWN','FACE CONSISTENCY','BRAND COMPOSITION'];
+  const artLabels=['REFERENCE TO WORDS.','MADE FOR THE FEED.','EVERYDAY MOMENTS.','THE FIRST 3 SECONDS.','WRITE IT. MAKE IT.','LEARN. REMIX. REPEAT.','ONE FACE. EACH SHOT.','MAKE SPACE FOR THE MARK.'];
+  const artSymbols=['◎','Ad','◌','03','Aa','↗','01','Lo'];
+  const artClasses=['reference-art','social-art','lifestyle-art','','script-art','analysis-art','face-art','logo-art'];
   $('#lessonGrid').innerHTML=data.lessons.map((l,i)=>`<button class="lesson-card" data-lesson="${esc(l.id)}" data-type="${esc(l.type)}" data-search="${esc([l.title,l.desc,l.keys].join(' '))}"><div class="lesson-visual"><div class="lesson-frame"></div><div class="video-art ${artClasses[i]}" aria-hidden="true"><i></i><strong>${artSymbols[i]}</strong><small>${artLabels[i]}</small></div><span class="lesson-number">${String(i+1).padStart(2,'0')}</span><div class="lesson-hover"><i>↗</i><span>打开完整教程</span><span>${l.steps.length} 个步骤 · 提示词 · 练习</span></div></div><div class="lesson-meta"><span>${kinds[i]}</span><span>${l.type==='image'?'生图创作':'视频创作'} / ${String(i+1).padStart(2,'0')}</span></div><h3>${esc(l.title)}<i>↗</i></h3><p>${esc(l.desc)}</p></button>`).join('');
+  const lessonCounts={all:data.lessons.length,image:data.lessons.filter(l=>l.type==='image').length,video:data.lessons.filter(l=>l.type==='video').length};
+  $$('[data-filter]').forEach(button=>{const count=lessonCounts[button.dataset.filter];const total=button.querySelector('sup');if(total&&count!==undefined)total.textContent=String(count).padStart(2,'0')});
   const sections=data.promptCatalog?.sections||[];
   $('#promptCategories').innerHTML=sections.map((g,i)=>`<button class="prompt-row" data-prompts="${esc(g.id)}"><span class="prompt-no">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(g.title)}</h3><p>${esc(g.subtitle)}</p></div><span class="prompt-count">${String(g.entries.length).padStart(2,'0')} ${g.entries.length>1?'PROMPTS':'PROMPT'}</span><span class="prompt-arrow">↗</span></button>`).join('');
   $('#guideList').innerHTML=data.sharedGuides.map((g,i)=>`<button class="guide-button" data-guide="${i}"><small>${String(i+1).padStart(2,'0')}</small><h3>${esc(g.title)}</h3><span>↗</span></button>`).join('');
-  $('#faqList').innerHTML=data.site.faq.map(f=>`<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('');
+  $('#faqList').innerHTML=data.site.faq.map(f=>`<details data-category="${esc(f.category||'')}"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('');
   // Local smooth scroll and scroll-linked motion use the reference site's easing family.
   if(window.Lenis&&!reduced){
     lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:false,anchors:false,prevent:node=>node.closest?.('#readerDialog')});
