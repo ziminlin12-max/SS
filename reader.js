@@ -14,6 +14,7 @@
   const getData = () => window.SSAI_CONTENT || {};
   const list = value => Array.isArray(value) ? value : [];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const atmosphere = () => `<div class="reader-atmosphere" aria-hidden="true"><div class="reader-aura"></div><div class="reader-orbit"><i></i><i></i><i></i></div><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor"><path d="M-200 700C180 1050 110 370 480 330S730 1040 1070 830 1300 200 1700 400"/><path d="M-100 620C220 910 230 250 570 220S820 960 1150 740 1290 80 1700 280"/><path d="M-170 520C320 810 330 130 660 110S910 840 1220 630 1360-20 1740 170"/><path d="M-90 430C390 680 430 0 770-10S990 730 1320 520 1480-70 1760 50"/></g></svg></div>`;
 
   function safeMediaPath(value) {
     const path = String(value || '').trim();
@@ -65,7 +66,7 @@
   function copyButton(text, label = '复制提示词') {
     const key = `reader-copy-${++copySequence}`;
     copyText.set(key, String(text));
-    return `<button type="button" class="reader-copy" data-reader-copy="${key}"><span>${esc(label)}</span><span aria-hidden="true">↗</span></button>`;
+    return `<button type="button" class="reader-copy" data-reader-copy="${key}"><span>${esc(label)}</span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="2"/><path d="M12 6V3H3v11h4"/></svg></button>`;
   }
 
   function textSection(title, values, ordered = false, kicker = '') {
@@ -85,6 +86,7 @@
       dialog.showModal();
     }
     mode = nextMode;
+    dialog.setAttribute('data-reader-mode', nextMode);
     copyText.clear();
     dialog.scrollTop = 0;
     document.dispatchEvent(new CustomEvent('readerchange', { bubbles: true, detail: { open: true, mode } }));
@@ -106,7 +108,7 @@
     const lesson = lessons[index];
     const gallery = list(lesson.gallery).length ? lesson.gallery : lesson.media ? [lesson.media] : [];
     const shared = list(getData().sharedGuides);
-    content.innerHTML = `<div class="reader-shell">
+    content.innerHTML = `${atmosphere()}<div class="reader-shell">
       <div class="reader-topline"><button type="button" class="reader-text-button" data-reader-prompts>提示词总览 ↗</button><span>SS—AI / FIELD NOTES / ${String(index + 1).padStart(2, '0')} — ${String(lessons.length).padStart(2, '0')}</span></div>
       <header class="reader-hero"><p class="reader-kicker">${esc(lesson.type === 'video' ? 'VIDEO STORYTELLING' : 'IMAGE MAKING')} / ${esc(lesson.label)}</p><h1 id="readerTitle" tabindex="-1">${esc(lesson.title)}</h1><p class="reader-intro">${esc(lesson.desc)}</p><div class="reader-hero-meta"><span>${lesson.type === 'video' ? '视频创作' : '生图创作'}</span><span>${list(lesson.steps).length} 个实践步骤</span><span>SS-Ai 基础问答</span></div></header>
       ${lesson.prompt ? `<section class="reader-prompt-feature"><div><p class="reader-kicker">READY TO USE</p><h2>从这段提示词开始</h2></div>${copyButton(lesson.prompt)}<pre class="reader-prompt-text" tabindex="0">${esc(lesson.prompt)}</pre><p class="reader-small">把方括号中的变量替换成你的产品与创作目标，再按结果逐项调整。</p><span class="reader-copy-status" role="status" aria-live="polite"></span></section>` : ''}
@@ -126,13 +128,17 @@
 
   function promptEntry(entry, sectionNumber, index) {
     const media = mediaFigures(entry.media, 'reader-prompt-gallery');
-    return `<article class="reader-entry" id="reader-entry-${esc(entry.id)}"><div class="reader-entry-heading"><span class="reader-entry-number">${esc(sectionNumber)}.${String(index + 1).padStart(2, '0')}</span><div><p class="reader-kicker">${esc(entry.kind === 'playbook' ? 'CREATIVE PLAYBOOK' : entry.kind === 'guide' ? 'CREATIVE RULES' : 'PRACTICAL PROMPT')}</p><h3>${esc(entry.title)}</h3><p class="reader-entry-summary">${esc(entry.summary)}</p></div></div>
+    const long = String(entry.prompt || '').length >= 600;
+    const summary = String(entry.summary || '').replace('原表将本条标注为内部执行规则。这里保留作创作参考：', '创作要点：');
+    const heading = `<div class="reader-entry-heading"><span class="reader-entry-number">${esc(sectionNumber)}.${String(index + 1).padStart(2, '0')}</span><div><p class="reader-kicker">${esc(entry.kind === 'playbook' ? 'CREATIVE PLAYBOOK' : entry.kind === 'guide' ? 'CREATIVE RULES' : 'PRACTICAL PROMPT')}</p><h3>${esc(entry.title)}</h3><p class="reader-entry-summary">${esc(summary)}</p></div></div>`;
+    const note = entry.note ? entry.note.replace(/^Word 中还有三条实践建议[：:]\s*/, '实践建议：').replace(/^原表标注“内部执行，不输出”。/, '') : '';
+    if (long) return `<article class="reader-entry reader-entry-long ${media ? 'has-media' : 'no-media'}" id="reader-entry-${esc(entry.id)}">${heading}<div class="reader-entry-columns">${media ? `<div class="reader-entry-visual" tabindex="0" aria-label="滚动查看效果参考">${media}</div>` : `<div class="reader-entry-visual reader-typographic-art" aria-hidden="true"><span>FROM WORDS</span><strong>Make<br><em>it move.</em></strong><i>✳</i><span>IMAGE / MOTION / IDEAS</span></div>`}<div class="reader-entry-writing"><div class="reader-entry-actions">${copyButton(entry.prompt)}<span class="reader-copy-status" role="status" aria-live="polite"></span></div><section class="reader-full-prompt"><h4>完整提示词</h4><pre class="reader-prompt-text" tabindex="0" aria-label="滚动阅读完整提示词">${esc(entry.prompt)}</pre></section>${note ? `<p class="reader-entry-note">${esc(note)}</p>` : ''}</div></div></article>`;
+    return `<article class="reader-entry" id="reader-entry-${esc(entry.id)}">${heading}
       ${media}
       ${list(entry.steps).length ? `<ol class="reader-mini-steps">${entry.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
-      ${entry.prompt ? `<div class="reader-entry-actions">${copyButton(entry.prompt)}<span class="reader-copy-status" role="status" aria-live="polite"></span></div><details class="reader-full-prompt"><summary>展开完整提示词 <span aria-hidden="true">＋</span></summary><pre class="reader-prompt-text" tabindex="0">${esc(entry.prompt)}</pre></details>` : ''}
-      ${entry.note ? `<p class="reader-entry-note">${esc(entry.note)}</p>` : ''}
+      ${entry.prompt ? `<div class="reader-entry-actions">${copyButton(entry.prompt)}<span class="reader-copy-status" role="status" aria-live="polite"></span></div><details open class="reader-full-prompt"><summary>完整提示词 <span aria-hidden="true">−</span></summary><pre class="reader-prompt-text" tabindex="0">${esc(entry.prompt)}</pre></details>` : ''}
+      ${note ? `<p class="reader-entry-note">${esc(note)}</p>` : ''}
       ${!media && list(entry.placeholders).length ? `<div class="reader-reference-notes"><span class="reader-kicker">参考素材方向</span>${entry.placeholders.map(value => `<span>${esc(value)}</span>`).join('')}</div>` : ''}
-      ${entry.source ? `<p class="reader-source-label">内容来源：${esc(entry.source)}</p>` : ''}
     </article>`;
   }
 
@@ -167,7 +173,7 @@
     activeGroup = groups.some(group => group.id === groupId) ? groupId : 'all';
     searchText = '';
     const total = groups.reduce((sum, section) => sum + list(section.entries).length, 0);
-    content.innerHTML = `<div class="reader-shell reader-library-shell"><div class="reader-topline"><button type="button" class="reader-text-button" data-reader-close>← 返回创作地图</button><span>SS—AI / THE PROMPT LIBRARY</span></div><header class="reader-hero"><p class="reader-kicker">WORDS INTO POSSIBILITIES</p><h1 id="readerTitle" tabindex="-1">${esc(catalog.title || '提示词总览')}<span class="reader-title-dot">.</span></h1><p class="reader-intro">${esc(catalog.subtitle)}</p><div class="reader-hero-meta"><span>${groups.length} 组创作专题</span><span>${total} 条实用参考</span><span>IMAGE / VIDEO / IDEAS</span></div></header><div class="reader-library-controls"><div class="reader-filter-row" role="group" aria-label="提示词分类"><button type="button" data-reader-filter="all" aria-pressed="true" class="is-active">全部 <span>${String(total).padStart(2, '0')}</span></button>${groups.map(group => `<button type="button" data-reader-filter="${esc(group.id)}" aria-pressed="false">${esc(group.title)} <span>${String(list(group.entries).length).padStart(2, '0')}</span></button>`).join('')}</div><div class="reader-search-row"><label class="reader-search"><span aria-hidden="true">⌕</span><input id="readerSearch" type="search" placeholder="搜索提示词、场景或问题…" aria-label="搜索提示词" autocomplete="off"></label><span id="readerResultCount" role="status" aria-live="polite"></span></div></div><div id="readerPromptResults"></div><div class="reader-endnote">SS—AI / 好的创作，从一个清楚的问题开始。</div></div>`;
+    content.innerHTML = `${atmosphere()}<div class="reader-shell reader-library-shell"><div class="reader-topline"><button type="button" class="reader-text-button" data-reader-close>← 返回创作地图</button><span>SS—AI / THE PROMPT LIBRARY</span></div><header class="reader-hero"><p class="reader-kicker">WORDS INTO POSSIBILITIES</p><h1 id="readerTitle" tabindex="-1">${esc(catalog.title || '提示词总览')}<span class="reader-title-dot">.</span></h1><p class="reader-intro">${esc(catalog.subtitle)}</p><div class="reader-hero-meta"><span>${groups.length} 组创作专题</span><span>${total} 条实用参考</span><span>IMAGE / VIDEO / IDEAS</span></div></header><div class="reader-library-controls"><div class="reader-filter-row" role="group" aria-label="提示词分类"><button type="button" data-reader-filter="all" aria-pressed="true" class="is-active">全部 <span>${String(total).padStart(2, '0')}</span></button>${groups.map(group => `<button type="button" data-reader-filter="${esc(group.id)}" aria-pressed="false">${esc(group.title)} <span>${String(list(group.entries).length).padStart(2, '0')}</span></button>`).join('')}</div><div class="reader-search-row"><label class="reader-search"><span aria-hidden="true">⌕</span><input id="readerSearch" type="search" placeholder="搜索提示词、场景或问题…" aria-label="搜索提示词" autocomplete="off"></label><span id="readerResultCount" role="status" aria-live="polite"></span></div></div><div id="readerPromptResults"></div><div class="reader-endnote">SS—AI / 好的创作，从一个清楚的问题开始。</div></div>`;
     renderPromptResults();
     focusTitle();
   }
@@ -177,7 +183,7 @@
     const index = /^\d+$/.test(String(id)) ? Number(id) : guides.findIndex(item => item.id === id || item.title === id);
     if (index < 0 || !guides[index] || !begin('guide')) return;
     const guide = guides[index];
-    content.innerHTML = `<div class="reader-shell reader-guide-shell"><div class="reader-topline"><button type="button" class="reader-text-button" ${lessonId ? `data-reader-lesson="${esc(lessonId)}"` : 'data-reader-prompts'}>← 返回${lessonId ? '教程' : '提示词总览'}</button><span>SS—AI / MORE FIELD NOTES / ${String(index + 1).padStart(2, '0')}</span></div><header class="reader-hero"><p class="reader-kicker">THE CREATIVE FIELD GUIDE</p><h1 id="readerTitle" tabindex="-1">${esc(guide.title)}</h1></header><section class="reader-source reader-guide-body">${formattedHTML(guide.html)}</section><nav class="reader-pager" aria-label="指南翻页"><button type="button" ${index ? `data-reader-guide="${index - 1}"` : 'disabled'}>← 上一篇</button><span>${String(index + 1).padStart(2, '0')} / ${String(guides.length).padStart(2, '0')}</span><button type="button" ${index < guides.length - 1 ? `data-reader-guide="${index + 1}"` : 'disabled'}>下一篇 →</button></nav></div>`;
+    content.innerHTML = `${atmosphere()}<div class="reader-shell reader-guide-shell"><div class="reader-topline"><button type="button" class="reader-text-button" ${lessonId ? `data-reader-lesson="${esc(lessonId)}"` : 'data-reader-prompts'}>← 返回${lessonId ? '教程' : '提示词总览'}</button><span>SS—AI / MORE FIELD NOTES / ${String(index + 1).padStart(2, '0')}</span></div><header class="reader-hero"><p class="reader-kicker">THE CREATIVE FIELD GUIDE</p><h1 id="readerTitle" tabindex="-1">${esc(guide.title)}</h1></header><section class="reader-source reader-guide-body">${formattedHTML(guide.html)}</section><nav class="reader-pager" aria-label="指南翻页"><button type="button" ${index ? `data-reader-guide="${index - 1}"` : 'disabled'}>← 上一篇</button><span>${String(index + 1).padStart(2, '0')} / ${String(guides.length).padStart(2, '0')}</span><button type="button" ${index < guides.length - 1 ? `data-reader-guide="${index + 1}"` : 'disabled'}>下一篇 →</button></nav></div>`;
     focusTitle();
   }
 
